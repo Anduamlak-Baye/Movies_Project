@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scroll Movies</title>
+    <link rel="stylesheet" href="/navbar.css">
+    <link rel="stylesheet" href="/scroll.css">
+</head>
+<body>
+    <%- include('partials/navbar') %>
+
+
+        <div class="scroll-container">
+            <% if (movies && movies.length > 0) { %>
+                <% movies.forEach((movie) => { %>
+                    <form class="movie-box-form" action="/showSelected" method="POST">
+                        <input type="hidden" name="plot" value="<%= movie.plot || '' %>">
+                        <input type="hidden" name="rating" value="<%= movie.rating && movie.rating.aggregateRating ? movie.rating.aggregateRating : '' %>">
+                        <input type="hidden" name="poster" value="<%= movie.primaryImage && movie.primaryImage.url ? movie.primaryImage.url : '' %>">
+                        <input type="hidden" name="title" value="<%= movie.originalTitle || '' %>">
+                        <input type="hidden" name="year" value="<%= movie.startYear || '' %>">
+                        <input type="hidden" name="genres" value="<%= movie.genres ? movie.genres.join(',') : '' %>">
+                        <button type="submit" class="movie-box movie-box-btn">
+                            <div class="movie-box-inner">
+                                <img loading="lazy" src="<%= movie.primaryImage && movie.primaryImage.url ? movie.primaryImage.url : 'https://via.placeholder.com/180x260/231942/7c3aed?text=Poster' %>" alt="Movie Poster" class="movie-poster">
+                                <div class="movie-info">
+                                    <h2 class="movie-title"><%= movie.originalTitle || 'Untitled' %></h2>
+                                    <% if (movie.rating && movie.rating.aggregateRating) { %>
+                                        <div class="movie-rating">⭐ <%= movie.rating.aggregateRating %></div>
+                                    <% } else { %>
+                                        <div class="movie-rating">⭐ NA</div>
+                                    <% } %>
+                                    <div class="movie-date"><%= movie.startYear || 'NA' %></div>
+                                    <% if (movie.genres && movie.genres.length > 0) { %>
+                                        <div class="movie-genres">
+                                            <% movie.genres.forEach(function(genre) { %>
+                                                <span class="movie-genre-tag"><%= genre %></span>
+                                            <% }) %>
+                                        </div>
+                                    <% } %>
+                                </div>
+                            </div>
+                        </button>
+                    </form>
+                <% }) %>
+            <% } else { %>
+                <div class="no-movies-msg">No movies found. Try a better search.</div>
+            <% } %>
+        </div>
+<!-- ...existing code... -->
+</body>
+<!-- ...existing code... -->
+<!-- ...existing code... -->

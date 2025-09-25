@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title><%= movie.originalTitle || 'Movie Details' %></title>
+	<link rel="stylesheet" href="/movieshower.css">
+</head>
+<body>
+	<div class="movie-details-container">
+		<img class="movie-poster-large" src="<%= movie.primaryImage && movie.primaryImage.url ? movie.primaryImage.url : 'https://via.placeholder.com/260x380/231942/7c3aed?text=Poster' %>" alt="Movie Poster">
+		<div class="movie-title-large"><%= movie.originalTitle || 'Untitled' %></div>
+		<% if (movie.rating && movie.rating.aggregateRating) { %>
+			<div class="movie-rating-large">⭐ <%= movie.rating.aggregateRating %></div>
+		<% } else { %>
+			<div class="movie-rating-large">⭐ NA</div>
+		<% } %>
+		<% if (movie.genres && movie.genres.length > 0) { %>
+			<div class="movie-genres-large">
+				<% movie.genres.forEach(function(genre) { %>
+					<span class="movie-genre-tag-large"><%= genre %></span>
+				<% }) %>
+			</div>
+		<% } %>
+		<% if (movie.year) {%>
+			<div class="movie-title-large"><%= movie.year || 'Year: NA' %></div>
+			<% } %>
+		<% if (movie.plot) { %>
+			<div class="movie-description"><%= movie.plot %></div>
+		<% } else {%>
+                <div class="movie-description">No plot found sorry</div>
+
+            <% } %>
+
+	</div>
+</body>
+</html>

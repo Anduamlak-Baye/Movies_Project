@@ -1,0 +1,66 @@
+.navbar {
+  width: 90%;
+  background: #231942;
+  color: #e0d7f7;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7rem 2.5vw;
+  box-shadow: 0 2px 12px #7c3aed22;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+.navbar-logo svg {
+  display: block;
+}
+.navbar-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #a084e8;
+  letter-spacing: 1px;
+}
+.navbar-dropdown {
+  position: relative;
+  display: inline-block;
+}
+.dropdown-btn {
+  background: #2d1a4d;
+  color: #e0d7f7;
+  border: 1.5px solid #7c3aed;
+  border-radius: 7px;
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, border 0.2s;
+}
+.dropdown-btn:hover, .dropdown-btn:focus {
+  background: #3a2566;
+  border: 2px solid #a084e8;
+}
+.dropdown-content {
+  display: none;
+  position: absolute;
+  right: 0;
+  background: #2d1a4d;
+  min-width: 260px;
+  box-shadow: 0 4px 16px #7c3aed33;
+  border-radius: 8px;
+  border: 1.5px solid #7c3aed;
+  z-index: 200;
+  margin-top: 0.5rem;
+}
+.navbar-dropdown:hover .dropdown-content,
+.navbar-dropdown:focus-within .dropdown-content {
+  display: block;
+}
+.dropdown-content a:hover {
+  background: #a084e8;
+  color: #231942;
+}

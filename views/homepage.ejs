@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/homepagestyle.css">
+</head>
+<body>
+
+
+    <div class="center-container">
+        <div style="width:100%;display:flex;flex-direction:column;align-items:center;">
+            <form class="input-with-icon" action="/searchForAmovie" method="GET" id="search-form" autocomplete="off">
+                <input type="text" id="movie-search" name="query" class="wide-input with-icon" placeholder="Search for a movie...">
+                <button id="search-btn" class="search-icon-btn inside-input" type="submit" title="Search">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24">
+                        <circle cx="11" cy="11" r="7" stroke="#a084e8" stroke-width="2"/>
+                        <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="#a084e8" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </form>
+            <div class="bottom-buttons" style="position:static;margin-top:2.5rem;">
+                <form action="">
+                <button id="get-random-btn" type="button">Get random movie</button>
+                </form>
+                <form action="/scrollPage" method="get">
+                <button id="scroll-btn" type="submit">Scroll</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="filter-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span id="close-modal" class="close">&times;</span>
+            <h3>Filter Options</h3>
+            <form id="filter-form" action="/randomMovie" method="POST">
+                <label for="release-year">Release Year:</label>
+                <input type="number" id="release-year" name="release_year" min="1900" max="2100" placeholder="e.g. 2020"><br><br>
+                <label for="rating">Rating:</label>
+                <input type="number" id="rating" name="rating" min="0" max="10" step="0.1"><br><br>
+                <label for="genre-dropdown-modal">Genre:</label>
+                <div class="genre-dropdown" id="genre-dropdown-modal">
+                    <div class="genre-dropdown-selected" id="genre-dropdown-selected-modal">Select genres</div>
+                    <div class="genre-dropdown-list" id="genre-dropdown-list-modal">
+                        <label><input type="checkbox" name="genre" value="Action"> Action</label>
+                        <label><input type="checkbox" name="genre" value="Comedy"> Comedy</label>
+                        <label><input type="checkbox" name="genre" value="Drama"> Drama</label>
+                        <label><input type="checkbox" name="genre" value="Horror"> Horror</label>
+                        <label><input type="checkbox" name="genre" value="Romance"> Romance</label>
+                        <label><input type="checkbox" name="genre" value="Sci-Fi"> Sci-Fi</label>
+                        <label><input type="checkbox" name="genre" value="Thriller"> Thriller</label>
+                        <label><input type="checkbox" name="genre" value="Animation"> Animation</label>
+                        <label><input type="checkbox" name="genre" value="Adventure"> Adventure</label>
+                        <label><input type="checkbox" name="genre" value="Fantasy"> Fantasy</label>
+                        <label><input type="checkbox" name="genre" value="Crime"> Crime</label>
+                        <label><input type="checkbox" name="genre" value="Mystery"> Mystery</label>
+                        <label><input type="checkbox" name="genre" value="Documentary"> Documentary</label>
+                    </div>
+                </div>
+                <button type="submit">Apply Filters</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Modal logic
+        const getRandomBtn = document.getElementById('get-random-btn');
+        const modal = document.getElementById('filter-modal');
+        const closeModal = document.getElementById('close-modal');
+
+        getRandomBtn.onclick = function() {
+            modal.style.display = 'block';
+        };
+        closeModal.onclick = function() {
+            modal.style.display = 'none';
+        };
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        };
+
+    // Genre dropdown logic for random modal
+    const genreDropdownModal = document.getElementById('genre-dropdown-modal');
+    const genreDropdownSelectedModal = document.getElementById('genre-dropdown-selected-modal');
+    const genreDropdownListModal = document.getElementById('genre-dropdown-list-modal');
+
+    if (genreDropdownModal && genreDropdownSelectedModal && genreDropdownListModal) {
+        genreDropdownSelectedModal.onclick = function(e) {
+            genreDropdownListModal.classList.toggle('show');
+            genreDropdownModal.classList.toggle('open');
+            e.stopPropagation();
+        };
+        // Update selected text
+        const updateSelectedGenresModal = () => {
+            const checked = Array.from(genreDropdownListModal.querySelectorAll('input[type=checkbox]:checked'));
+            if (checked.length === 0) {
+                genreDropdownSelectedModal.textContent = 'Select genres';
+            } else {
+                genreDropdownSelectedModal.textContent = checked.map(cb => cb.value).join(', ');
+            }
+        };
+        genreDropdownListModal.addEventListener('change', updateSelectedGenresModal);
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!genreDropdownModal.contains(e.target)) {
+                genreDropdownListModal.classList.remove('show');
+                genreDropdownModal.classList.remove('open');
+            }
+        });
+    }
+    </script>
+
+
+    
+</body>
+</html>

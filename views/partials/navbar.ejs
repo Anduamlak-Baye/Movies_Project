@@ -1,0 +1,150 @@
+<nav class="navbar">
+  <div class="navbar-left">
+    <span class="navbar-logo">
+      <!-- SVG: Film reel icon -->
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="16" cy="16" r="15" stroke="#a084e8" stroke-width="2" fill="#231942"/>
+        <circle cx="16" cy="16" r="7" stroke="#a084e8" stroke-width="2" fill="#2d1a4d"/>
+        <circle cx="16" cy="7" r="2" fill="#a084e8"/>
+        <circle cx="16" cy="25" r="2" fill="#a084e8"/>
+        <circle cx="7" cy="16" r="2" fill="#a084e8"/>
+        <circle cx="25" cy="16" r="2" fill="#a084e8"/>
+      </svg>
+    </span>
+    <a href="/" class="navbar-title" style="text-decoration:none;color:#a084e8;">
+      Film Tera
+    </a>
+  </div>
+  <div class="navbar-right">
+    <div class="navbar-dropdown" style="margin-left:1.2rem;">
+      <button class="dropdown-btn">Filters &#9662;</button>
+      <div class="dropdown-content" style="padding:1.2rem 1.5rem;min-width:260px;right:0;">
+        <form class="navbar-filter-form" action="/filter" method="POST" autocomplete="off" style="display:flex;flex-direction:column;gap:0.7em;">
+          <div class="filter-group type-dropdown-group">
+            <label for="type-dropdown-navbar">Type</label>
+            <div class="type-dropdown" id="type-dropdown-navbar">
+              <div class="type-dropdown-selected" id="type-dropdown-selected-navbar">Select type</div>
+              <div class="type-dropdown-list" id="type-dropdown-list-navbar">
+                <label><input type="checkbox" name="type" value="MOVIE"> Movie</label>
+                <label><input type="checkbox" name="type" value="tvSeries"> TV Series</label>
+              </div>
+            </div>
+          </div>
+          <div class="filter-group">
+            <label for="releaseYear-navbar">Release Year</label>
+            <select id="releaseYear-navbar" name="releaseYear">
+              <option value="">Any</option>
+              <% for(let y = 2025; y >= 1980; y--) { %>
+                <option value="<%= y %>"><%= y %></option>
+              <% } %>
+            </select>
+          </div>
+          <div class="filter-group genre-dropdown-group">
+            <label for="genre-dropdown-navbar">Genre</label>
+            <div class="genre-dropdown" id="genre-dropdown-navbar">
+              <div class="genre-dropdown-selected" id="genre-dropdown-selected-navbar">Select genres</div>
+              <div class="genre-dropdown-list" id="genre-dropdown-list-navbar">
+                <label><input type="checkbox" name="genre" value="Action"> Action</label>
+                <label><input type="checkbox" name="genre" value="Comedy"> Comedy</label>
+                <label><input type="checkbox" name="genre" value="Drama"> Drama</label>
+                <label><input type="checkbox" name="genre" value="Horror"> Horror</label>
+                <label><input type="checkbox" name="genre" value="Romance"> Romance</label>
+                <label><input type="checkbox" name="genre" value="Sci-Fi"> Sci-Fi</label>
+                <label><input type="checkbox" name="genre" value="Thriller"> Thriller</label>
+                <label><input type="checkbox" name="genre" value="Animation"> Animation</label>
+                <label><input type="checkbox" name="genre" value="Adventure"> Adventure</label>
+                <label><input type="checkbox" name="genre" value="Fantasy"> Fantasy</label>
+                <label><input type="checkbox" name="genre" value="Crime"> Crime</label>
+                <label><input type="checkbox" name="genre" value="Mystery"> Mystery</label>
+                <label><input type="checkbox" name="genre" value="Documentary"> Documentary</label>
+              </div>
+            </div>
+          </div>
+          <div class="filter-group">
+            <label for="rating-navbar">Min Rating</label>
+            <select id="rating-navbar" name="rating">
+              <option value="">Any</option>
+              <% for(let r = 10; r >= 1; r--) { %>
+                <option value="<%= r %>"><%= r %>+</option>
+              <% } %>
+            </select>
+          </div>
+          <div class="filter-group sort-group">
+            <label for="sortBy-navbar">Sort By</label>
+            <select id="sortBy-navbar" name="sortBy">
+              <option value="">None</option>
+              <option value="SORT_BY_YEAR">Release Year</option>
+              <option value="SORT_BY_USER_RATING">Rating</option>
+            </select>
+          </div>
+          <div class="filter-group sort-group">
+            <label for="sortOrder-navbar">Order</label>
+            <select id="sortOrder-navbar" name="sortOrder">
+              <option value="ASC">Ascending</option>
+              <option value="DESC">Descending</option>
+            </select>
+          </div>
+          <button type="submit" class="filter-btn" style="margin-top:0.7em;">Apply Filters</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</nav>
+<script>
+// Type dropdown logic for navbar
+const typeDropdown = document.getElementById('type-dropdown-navbar');
+const typeDropdownSelected = document.getElementById('type-dropdown-selected-navbar');
+const typeDropdownList = document.getElementById('type-dropdown-list-navbar');
+if(typeDropdown && typeDropdownSelected && typeDropdownList) {
+  typeDropdownSelected.onclick = function(e) {
+    typeDropdownList.classList.toggle('show');
+    typeDropdown.classList.toggle('open');
+    e.stopPropagation();
+  };
+  // Update selected text for type
+  const updateSelectedTypes = () => {
+    const checked = Array.from(typeDropdownList.querySelectorAll('input[type=checkbox]:checked'));
+    if (checked.length === 0) {
+      typeDropdownSelected.textContent = 'Select type';
+    } else {
+      typeDropdownSelected.textContent = checked.map(cb => cb.parentElement.textContent.trim()).join(', ');
+    }
+  };
+  typeDropdownList.addEventListener('change', updateSelectedTypes);
+  document.addEventListener('click', function(e) {
+    if (!typeDropdown.contains(e.target)) {
+      typeDropdownList.classList.remove('show');
+      typeDropdown.classList.remove('open');
+    }
+  });
+}
+// Genre dropdown logic for navbar
+const genreDropdown = document.getElementById('genre-dropdown-navbar');
+const genreDropdownSelected = document.getElementById('genre-dropdown-selected-navbar');
+const genreDropdownList = document.getElementById('genre-dropdown-list-navbar');
+if(genreDropdown && genreDropdownSelected && genreDropdownList) {
+  genreDropdownSelected.onclick = function(e) {
+    genreDropdownList.classList.toggle('show');
+    genreDropdown.classList.toggle('open');
+    e.stopPropagation();
+  };
+  // Update selected text for genres
+  const updateSelectedGenres = () => {
+    const checked = Array.from(genreDropdownList.querySelectorAll('input[type=checkbox]:checked'));
+    if (checked.length === 0) {
+      genreDropdownSelected.textContent = 'Select genres';
+    } else {
+      genreDropdownSelected.textContent = checked.map(cb => cb.value).join(', ');
+    }
+  };
+  genreDropdownList.addEventListener('change', updateSelectedGenres);
+  document.addEventListener('click', function(e) {
+    if (!genreDropdown.contains(e.target)) {
+      genreDropdownList.classList.remove('show');
+      genreDropdown.classList.remove('open');
+    }
+  });
+}
+</script>
+
+
